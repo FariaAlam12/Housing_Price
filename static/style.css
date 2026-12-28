@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #f3f5f7;
+  color: #1d2733;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 0.5rem 0 1.5rem;
+  color: #52606d;
+}
+
+/* One column on phones; two columns on wider screens (see the bottom) */
+form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #8895a3;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+button {
+  border-color: #17594a;
+  background: #17594a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#loading,
+#error,
+#result {
+  margin: 1rem 0 0;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+
+#loading {
+  background: #e4e9ee;
+}
+
+#error {
+  background: #fde8e6;
+  color: #8c1d13;
+  white-space: pre-line; /* show each error on its own line */
+}
+
+#result {
+  padding: 1.5rem;
+  background: #17594a;
+  color: white;
+  text-align: center;
+}
+
+#price {
+  display: block;
+  font-size: clamp(2.25rem, 10vw, 3.5rem); /* shrinks on small screens */
+  line-height: 1.2;
+}
+
+@media (min-width: 560px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  button {
+    grid-column: 1 / -1; /* full width */
+  }
+}
